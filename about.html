@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · 洗洗</title>
+<meta name="description" content="关于洗洗，和这个博客。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233f5d4a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("theme");
+      document.documentElement.setAttribute(
+        "data-theme",
+        saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      );
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">洗洗</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">文字</a>
+      <a href="about.html" aria-current="page">关于</a>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6A9 9 0 1 1 9.4 3.6a7.2 7.2 0 0 0 11 11Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container page">
+  <h1>关于</h1>
+
+  <div class="page-body">
+    <p>我是洗洗。</p>
+    <p>
+      现在住在一座南方城市，做一份和文字没有太多关系的工作。下班以后，走路回家，路上会想很多事——
+      大部分第二天就忘了，剩下的那些，我写在这里。
+    </p>
+
+    <h2>关于这个博客</h2>
+    <p>
+      它在 2026 年的冬天开始。没有评论，没有推荐位，没有「你可能还喜欢」。
+      我把它做得尽量简单：一行标题，一段日期，一些字。读起来像翻一本薄薄的册子。
+    </p>
+
+    <h2>写什么</h2>
+    <ul>
+      <li>散步、菜市场、天气、巷子里的小事</li>
+      <li>读了一半又放下的书，和读完了舍不得还的书</li>
+      <li>一些自己想不通，写下来才慢慢想通的事</li>
+    </ul>
+
+    <h2>不写什么</h2>
+    <p>
+      教程、观点、结论、以及所有需要「速速转发」的东西。
+    </p>
+
+    <h2>联系</h2>
+    <p>
+      如果你也想说说你散步时想到的事，可以写信给我：<a href="mailto:hello@example.com">hello@example.com</a>。
+      或者去 <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> 看看这个站点的源文件。
+    </p>
+    <p>
+      慢一点没关系。写字这件事，本来就不赶时间。
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer container">
+  <span>© <span data-year>2026</span> 洗洗 · 保持好奇</span>
+  <span><a href="index.html">回到文字</a></span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

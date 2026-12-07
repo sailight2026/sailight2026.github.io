@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>走丢了 · 洗洗</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233f5d4a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("theme");
+      document.documentElement.setAttribute(
+        "data-theme",
+        saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      );
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<main class="container center-page">
+  <p class="big">404</p>
+  <h1 style="font-size:1.4rem;font-weight:600;margin:0 0 14px;letter-spacing:-0.01em;">这一页走丢了</h1>
+  <p style="color:var(--muted);margin:0 0 30px;">可能是地址写错了，也可能是这篇还没写。</p>
+  <p style="margin:0;"><a href="/" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);">← 回到首页</a></p>
+</main>
+</body>
+</html>
