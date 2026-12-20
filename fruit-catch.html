@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8e7">
+<title>果子落啦！ · Fruit Drop</title>
+<style>
+:root{color-scheme:light;--ink:#232654;--muted:#595a78;--cream:#fff9e9;--purple:#5843d7;--pink:#ff657b;--line:#e7dcf4;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 2% 2%,#ffe3ee 0,transparent 40%),radial-gradient(ellipse at 98% 90%,#e7dfff 0,transparent 40%),var(--cream);min-height:100vh}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #252461;outline-offset:3px}[hidden]{display:none!important}.symbols{position:absolute;width:0;height:0;overflow:hidden}.wrap{max-width:1120px;margin:auto;padding:0 24px}.latin{font:900 11px/1.25 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}.top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9d8e9}.brand{display:flex;align-items:center;gap:10px}.brand-mark{display:grid;place-items:center;background:#ffcf51;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);border-radius:12px;width:37px;height:37px;transform:rotate(-8deg)}.brand-mark svg{width:27px;height:27px}.brand b{display:block;font-size:15px;line-height:1.15}.brand span{font-size:9px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:12px}.edition{color:#675687}.small-btn{border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:8px 11px;font-weight:800;font-size:12px}.small-btn:hover:not(:disabled){background:#eee8ff}.small-btn:disabled{cursor:default;opacity:.55}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:26px 0 20px}.kicker{color:#6342b8;display:flex;align-items:center;gap:8px}.kicker:before{content:"";width:21px;height:3px;background:#ff6681;border-radius:4px}.intro h1{margin:5px 0 2px;font-size:clamp(38px,6vw,64px);font-weight:1000;line-height:1.12;letter-spacing:-.075em}.intro h1 em{color:var(--purple);font-style:normal}.intro p{margin:8px 0 0;color:var(--muted);font-size:13px;font-weight:700}.sticker{flex:none;border:1.5px solid #302452;border-radius:999px;padding:8px 14px;background:#ffdf70;box-shadow:2px 3px 0 #302452;transform:rotate(-5deg);font-size:11px;font-weight:900;white-space:nowrap;margin:0 6px 9px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:18px;align-items:start}.cabinet{background:#fffaf0;border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--ink)}.hud{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;gap:8px;padding:11px 16px}.readout{border-right:1px solid #e9dded;min-width:0}.readout small{display:block;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.06em}.readout strong{display:block;font:900 clamp(17px,2.8vw,25px)/1.18 system-ui,sans-serif;font-variant-numeric:tabular-nums}.score strong{color:#5239cf}.best strong{color:#9c3265}.lives strong{color:#ca335d;white-space:nowrap;letter-spacing:.065em}.lives strong span{color:#d9cfe0}.stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(345px,55vh,510px);touch-action:none;background:#94dcff;border-block:2px solid var(--ink);user-select:none}.land,.drops,.pose,.veil{position:absolute;inset:0;width:100%;height:100%}.land,.drops,.pose{pointer-events:none}.drop,.basket,.fx{position:absolute;left:0;top:0;will-change:transform}.fx{font:950 22px/1 system-ui,sans-serif;white-space:nowrap;text-shadow:1px 2px #26224f,-1px -1px #26224f;color:#fff8bd}.basket svg,.drop svg{width:100%;height:100%;display:block;overflow:visible}.stage-tag{position:absolute;top:11px;left:11px;background:#fffef2e8;border:1px solid #464089;border-radius:99px;padding:5px 8px;font-size:10px;font-weight:900;pointer-events:none}.stage-tag b{color:#593ac7}.live-combo{position:absolute;top:12px;right:12px;padding:6px 10px;background:#ffd954;border:1px solid var(--ink);border-radius:8px;font-size:11px;font-weight:900;box-shadow:2px 2px 0 var(--ink);pointer-events:none}.veil{display:grid;place-items:center;padding:12px;background:rgba(68,66,147,.14)}.menu{width:min(100%,350px);text-align:center;background:#fffcf1;border:2px solid var(--ink);border-radius:22px;padding:14px 18px 17px;box-shadow:5px 6px 0 var(--ink)}.menu .latin{color:#6848c7}.pile{display:flex;align-items:center;justify-content:center;height:61px;margin:0 auto 6px}.pile svg{width:53px;height:53px;overflow:visible;filter:drop-shadow(0 3px 0 #2e23582c)}.pile svg:first-child{transform:rotate(-17deg) translate(7px,3px)}.pile svg:nth-child(2){width:67px;height:67px;z-index:1}.pile svg:last-child{transform:rotate(17deg) translate(-7px,3px)}.menu h2{margin:5px 0;font-size:clamp(26px,5vw,37px);line-height:1.15;letter-spacing:-.06em}.menu p{font-size:12px;color:var(--muted);line-height:1.55;margin:8px auto 13px;font-weight:700}.primary{border:2px solid var(--ink);background:#654bec;color:#fff;border-radius:12px;font-weight:950;padding:10px 20px;min-width:min(205px,100%);box-shadow:0 4px 0 var(--ink)}.primary:hover{background:#5137df}.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 14px;color:var(--muted);font-size:11px;font-weight:800}.controls div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}kbd{font:900 11px/1.1 system-ui,sans-serif;border:1px solid #ddd2ed;background:#f4ebff;border-radius:5px;padding:4px 6px;color:#39276f}.side{display:grid;gap:12px}.card{border:1px solid #e7d9ed;background:#fffcf5;border-radius:18px;padding:13px 14px}.card h2{font-size:15px;margin:4px 0 8px}.card .latin{font-size:9px;color:#6a47aa}.guide ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.guide li{display:grid;grid-template-columns:31px 1fr auto;align-items:center;gap:6px;font-size:11px;font-weight:900}.guide li svg{width:28px;height:28px}.guide li span:last-child{color:#5538c4}.guide li:last-child span:last-child{color:#aa2856}.rush{background:#eae2ff;border-color:#d9c8f8}.rush p{font-size:11px;color:#4f406c;line-height:1.6;margin:0;font-weight:700}.rush strong{color:#4e32bc}.progress{height:7px;margin-top:9px;overflow:hidden;background:#faf5ff;border-radius:99px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#714cf5,#ed4a9a);border-radius:99px}.footer{color:#615477;display:flex;justify-content:space-between;gap:8px;padding:19px 0 14px;font-size:10px;font-weight:800}.footer .latin{font-size:9px}
+@media(max-width:760px){.wrap{padding:0 14px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.stage{height:clamp(350px,54svh,485px)}.top{height:57px}.intro{margin:18px 0 14px}.footer{padding-top:12px}}
+@media(max-width:425px){.sticker,.edition,.desktop-hint{display:none!important}.hud{padding:9px 8px;gap:5px}.hud small{font-size:9px}.controls{padding-inline:10px}.cabinet{border-radius:18px}.card{padding:10px}.guide li{grid-template-columns:24px 1fr auto;gap:3px}.guide li svg{width:22px;height:22px}.stage{height:clamp(325px,53svh,420px)}}
+@media(prefers-reduced-motion:reduce){.primary:active{transform:none}}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <linearGradient id="appleFill" x2=".35" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ff8993"/><stop offset="1" stop-color="#e93768"/></linearGradient>
+  <linearGradient id="orangeFill" x2=".4" y2="1"><stop stop-color="#ffe481"/><stop offset="1" stop-color="#ff9d2c"/></linearGradient>
+  <linearGradient id="berryFill" x2=".35" y2="1"><stop stop-color="#cf9dff"/><stop offset="1" stop-color="#814ee7"/></linearGradient>
+  <linearGradient id="goldFill" x2=".4" y2="1"><stop stop-color="#fff7a8"/><stop offset="1" stop-color="#ffbe36"/></linearGradient>
+  <linearGradient id="weave" x2="0" y2="1"><stop stop-color="#ffe18a"/><stop offset="1" stop-color="#ef8d42"/></linearGradient>
+  <pattern id="basketWeave" width="15" height="12" patternUnits="userSpaceOnUse"><rect width="15" height="12" fill="url(#weave)"/><path d="M0 1h15M7 1l-3 10" stroke="#a55240" stroke-opacity=".5" stroke-width="1.6"/></pattern>
+ </defs>
+ <symbol id="apple" viewBox="0 0 64 64"><g stroke="#402447" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M31 19q4-7 2-13" fill="none"/><path d="M33 17Q36 4 51 7Q47 18 33 17Z" fill="#75d764"/><path d="M32 24C22 13 8 20 7 34 6 47 16 61 26 57q6-3 12 0c10 5 20-10 19-23C56 20 42 13 32 24Z" fill="url(#appleFill)"/><path d="M15 34q1-6 6-7" stroke="#ffe1dc" stroke-width="3.2" fill="none"/></g></symbol>
+ <symbol id="orange" viewBox="0 0 64 64"><g stroke="#543046" stroke-width="2.5" stroke-linecap="round"><path d="M30 21Q25 11 31 8M31 18Q41 4 51 12 48 20 31 18Z" fill="#77d665"/><circle cx="32" cy="37" r="22" fill="url(#orangeFill)"/><path d="M17 33q2-7 9-8" stroke="#fff4bc" stroke-width="3.2" fill="none"/><path d="M43 43h.1m-4 6h.1m8-1h.1" stroke="#cb612b" stroke-width="2.3"/></g></symbol>
+ <symbol id="grape" viewBox="0 0 64 64"><g stroke="#422965" stroke-width="2.4" stroke-linecap="round"><path d="M31 23q0-10 6-16M32 18Q19 5 11 14q8 9 21 4Z" fill="#7ae071"/><g fill="url(#berryFill)"><circle cx="32" cy="49" r="10"/><circle cx="24" cy="39" r="11"/><circle cx="41" cy="39" r="11"/><circle cx="19" cy="26" r="10"/><circle cx="45" cy="26" r="10"/><circle cx="32" cy="28" r="11"/></g><path d="M27 26q1-3 4-4m-16 3 2-3" fill="none" stroke="#f3ddff"/></g></symbol>
+ <symbol id="gold" viewBox="0 0 64 64"><g stroke="#714423" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l8 16 18 3-13 13 3 18-16-9-16 9 3-18L6 25l18-3Z" fill="url(#goldFill)"/><path d="M18 29l10-2 5-9" stroke="#fffbe1" fill="none" stroke-width="3.2"/><path d="M29 36h.1m7 0h.1" stroke-width="3"/></g></symbol>
+ <symbol id="thorn" viewBox="0 0 64 64"><path d="M32 5l6 10 11-5 1 11 11 4-7 9 6 10-12 2-2 11-10-4-7 8-6-10-11 2V42L3 36l8-8-4-11 12 1 5-10Z" fill="#74529b" stroke="#37224e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="33" r="14" fill="#4b356a"/><path d="M32 23v12m0 6h.1" stroke="#fff0a8" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="basketArt" viewBox="0 0 128 68"><ellipse cx="64" cy="60" rx="55" ry="6" fill="#313151" opacity=".23"/><path d="M21 26Q35 -2 64 4q30-5 44 22" fill="none" stroke="#512844" stroke-width="8" transform="translate(0 2)"/><path d="M21 26Q35 -2 64 4q30-5 44 22" fill="none" stroke="#ffc168" stroke-width="4.5" transform="translate(0 2)"/><path d="M10 26h108l-10 25q-4 9-14 9H33q-12 0-15-9Z" fill="url(#basketWeave)" stroke="#512844" stroke-width="3"/><rect x="5" y="21" width="118" height="12" rx="6" fill="#ffcc6b" stroke="#512844" stroke-width="3"/><path d="M15 25h98" stroke="#fff1ad" stroke-width="2" stroke-linecap="round"/><rect x="47" y="36" width="34" height="17" rx="6" fill="#f66489" stroke="#512844" stroke-width="2"/><path d="M60 43q2-3 4 0 2-3 4 0 0 3-4 5-4-2-4-5" fill="#fff7df"/></symbol>
+</svg>
+<div class="wrap">
+ <header class="top"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#apple"/></svg></div><div><b>果园俱乐部</b><span class="latin">Orchard Club</span></div></div><div class="top-right"><span class="edition latin">Arcade / 01</span><button id="sound" class="small-btn" type="button" aria-pressed="false">音效：关</button></div></header>
+ <main>
+ <div class="intro"><div><div class="kicker latin">Fruit Drop · 果园街机</div><h1>果子<em>落啦！</em></h1><p>移动你的篮子，接住一整个果园的好运。</p></div><div class="sticker">✦　今日特供 · 新鲜空投</div></div>
+ <div class="layout">
+  <section class="cabinet" aria-label="游戏机">
+   <div class="hud"><div class="readout score"><small>当前得分</small><strong id="score">0</strong></div><div class="readout best"><small>最佳纪录</small><strong id="best">0</strong></div><div class="readout lives"><small>剩余机会</small><strong id="lives" aria-label="剩余 3 次机会">♥♥♥</strong></div><button type="button" id="pause" class="small-btn" disabled>暂停</button></div>
+   <div class="stage" id="stage" role="region" aria-label="果园游戏区">
+    <svg class="land" viewBox="0 0 800 490" preserveAspectRatio="none" aria-hidden="true">
+     <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#98d5ff"/><stop offset=".76" stop-color="#c5f8ef"/></linearGradient><linearGradient id="ground" x2="0" y2="1"><stop stop-color="#d2f78a"/><stop offset="1" stop-color="#8ee072"/></linearGradient><pattern id="seeds" width="50" height="45" patternUnits="userSpaceOnUse"><path d="M24 21q4-4 8-2m-10 5q2-4 4-5" fill="none" stroke="#429c67" stroke-width="1.5" stroke-opacity=".30"/></pattern></defs>
+     <path d="M0 0h800v490H0z" fill="url(#sky)"/><circle cx="666" cy="102" r="67" fill="#fff9b5" opacity=".42"/><circle cx="666" cy="102" r="48" fill="#fff3a3"/>
+     <g fill="#fffdf4" opacity=".88"><path d="M84 119q-14 0-14-10 0-11 17-12 7-20 28-20 20 0 24 15 22-4 27 11 5 16-15 16ZM533 165q-13 0-13-9 0-12 17-12 8-14 22-14 14 0 20 13 15-1 18 10 2 12-12 12ZM235 67q-11 0-11-8 0-9 13-9 6-12 19-12 14 0 16 13 15 0 15 8 0 8-10 8Z"/></g>
+     <g fill="none" stroke="#fffde7" stroke-width="3" stroke-linecap="round"><path d="M201 165v17m-8-8h16m558-80v16m-8-8h16M449 93v10m-5-5h10M67 202v12m-6-6h12"/></g>
+     <path d="M0 345q122-142 257-43t255-2q157-100 288 5v185H0Z" fill="#91dccc"/><path d="M0 341q134-63 235 7t239-7q136-77 326-6v155H0Z" fill="#6dcead"/>
+     <g stroke="#5e6582" stroke-width="7" stroke-linecap="round"><path d="M51 413l6-94m-5 43-25-30m28 23 29-37M751 411l-6-86m3 42 24-30m-26 20-21-27"/></g>
+     <g fill="#59bb94"><ellipse cx="37" cy="324" rx="41" ry="29"/><ellipse cx="62" cy="307" rx="31" ry="30"/><ellipse cx="79" cy="332" rx="32" ry="26"/><ellipse cx="745" cy="318" rx="34" ry="29"/><ellipse cx="773" cy="335" rx="38" ry="28"/><ellipse cx="719" cy="340" rx="28" ry="23"/></g>
+     <g fill="#ff9bab"><circle cx="27" cy="325" r="4"/><circle cx="73" cy="308" r="5"/><circle cx="52" cy="342" r="4"/><circle cx="743" cy="311" r="5"/><circle cx="779" cy="337" r="5"/><circle cx="723" cy="343" r="4"/></g>
+     <path d="M0 402q111-24 209-12t209-1q181-19 382 12v89H0Z" fill="url(#ground)"/><path d="M0 403q111-24 209-12t209-1q181-19 382 12v88H0Z" fill="url(#seeds)"/>
+     <path d="M15 455q150-10 351-2t415 0" fill="none" stroke="#fffae0" stroke-width="2.5" stroke-dasharray="5 10" stroke-linecap="round" opacity=".85"/>
+     <g fill="#fff8c9"><circle cx="111" cy="427" r="4"/><circle cx="285" cy="469" r="3"/><circle cx="514" cy="435" r="3"/><circle cx="702" cy="430" r="4"/><circle cx="40" cy="482" r="3"/></g>
+    </svg>
+    <div class="stage-tag">回合 <b id="round">01</b></div><div id="combo" class="live-combo" hidden></div>
+    <div id="drops" class="drops" aria-hidden="true"></div><div class="pose" aria-hidden="true"><div class="basket" id="basket"><svg viewBox="0 0 128 68"><use href="#basketArt"/></svg></div></div>
+    <div id="veil" class="veil"><div class="menu">
+     <div id="pile" class="pile" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#grape"/></svg><svg viewBox="0 0 64 64"><use href="#apple"/></svg><svg viewBox="0 0 64 64"><use href="#orange"/></svg></div>
+     <div id="menu-label" class="latin">Fresh from the sky</div><h2 id="menu-title">准备开接！</h2><p id="menu-text">水果接得越稳，连击赚得越多。<br>小心混进来的刺球！</p><button id="play" class="primary" type="button">开始游戏　▶</button>
+    </div></div>
+   </div>
+   <div class="controls"><div><kbd>←</kbd><kbd>→</kbd><span>或 A / D 移动</span></div><div><span>鼠标移动 · 触屏拖动</span></div><div class="desktop-hint"><kbd>P</kbd><span>暂停</span></div></div>
+  </section>
+  <aside class="side" aria-label="玩法指南">
+   <section class="card guide"><div class="latin">Field Guide / 01</div><h2>水果图鉴</h2><ul>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#apple"/></svg><span>脆苹果</span><span>+10</span></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#orange"/></svg><span>甜橙</span><span>+15</span></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#grape"/></svg><span>紫葡萄</span><span>+20</span></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#gold"/></svg><span>稀有金果</span><span>+50</span></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#thorn"/></svg><span>刺球 · 躲开</span><span>−1 ♥</span></li>
+   </ul></section>
+   <section class="card rush"><div class="latin">Combo Rush / 02</div><h2>连击加成</h2><p>连续接住 <strong>5 / 10</strong> 个果子，分数翻到 <strong>×2 / ×3</strong>。漏接普通水果或碰到刺球，都会掉一颗心。</p><div class="progress" id="progress" role="progressbar" aria-label="连击进度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="progress-bar"></i></div></section>
+  </aside>
+ </div>
+ </main>
+ <footer class="footer"><span class="latin">Orchard Club © Fruit Drop</span><span>每 16 秒升一回合 · 下落速度和密度逐步提高</span></footer>
+</div>
+<script>
+'use strict';
+(() => {
+ const byId = id => document.getElementById(id);
+ const ui = Object.fromEntries(['stage','drops','basket','round','combo','score','best','lives','progress','progress-bar','pause','veil','pile','menu-label','menu-title','menu-text','play','sound'].map(id => [id,byId(id)]));
+ const types = { apple:{value:10}, orange:{value:15}, grape:{value:20}, gold:{value:50}, thorn:{value:0} };
+ const keys = new Set();
+ const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+ const random = (a,b) => a + Math.random()*(b-a);
+ const load = (key,fallback) => {try{return localStorage.getItem(key) ?? fallback;}catch{return fallback;}};
+ const save = (key,value) => {try{localStorage.setItem(key,String(value));}catch{/* Local storage may be unavailable on file URLs. */}};
+ let best = Math.max(0, Number(load('orchard-best',0)) || 0), oldBest = best;
+ let sound = load('orchard-sound','off') === 'on', audio;
+ let state='ready', W=1, H=1, x=.5, target=null, touchId=null, width=110, basketY=0, mouth=0;
+ let score=0, streak=0, peak=0, lives=3, elapsed=0, round=1, spawnIn=.22, items=[], effects=[], frame=0, last=null, previousLane=.5;
+ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function syncSound(){ui.sound.textContent=`音效：${sound?'开':'关'}`;ui.sound.setAttribute('aria-pressed',String(sound));}
+ function unlock(){if(!sound || !window.AudioContext)return;try{audio ??= new AudioContext();if(audio.state==='suspended') audio.resume().catch(()=>{});}catch{/* Audio is optional. */}}
+ function beep(kind){
+  if(!sound || audio?.state!=='running')return;
+  const t=audio.currentTime, tone=audio.createOscillator(), volume=audio.createGain();
+  const base=kind==='bad'?170:kind==='gold'?715:490+Math.min(streak,10)*26;
+  tone.type=kind==='bad'?'triangle':'sine';tone.frequency.setValueAtTime(base,t);tone.frequency.exponentialRampToValueAtTime(base*(kind==='bad'?.56:1.42),t+.12);
+  volume.gain.setValueAtTime(.001,t);volume.gain.exponentialRampToValueAtTime(.12,t+.015);volume.gain.exponentialRampToValueAtTime(.001,t+.16);tone.connect(volume);volume.connect(audio.destination);tone.start(t);tone.stop(t+.17);
+ }
+ ui.sound.addEventListener('click',()=>{sound=!sound;save('orchard-sound',sound?'on':'off');syncSound();unlock();beep('good');});
+ function safeX(px){return clamp(px,width/2+2,W-width/2-2);}
+ function measure(){
+  const prevMouth=mouth, nextW=ui.stage.clientWidth, nextH=ui.stage.clientHeight;
+  if(!nextW||!nextH)return;
+  W=nextW;H=nextH;
+  width=clamp(W*.148,72,123);basketY=H-12-width*68/128;mouth=basketY+width*26/128;x=safeX(x*W)/W;
+  ui.basket.style.width=`${width}px`;ui.basket.style.height=`${width*68/128}px`;
+  if(prevMouth>0&&prevMouth!==mouth)for(const item of items)item.y*=mouth/prevMouth;
+  render();
+ }
+ function hud(){
+  ui.score.textContent=score;ui.best.textContent=best;ui.round.textContent=String(round).padStart(2,'0');
+  ui.lives.innerHTML=`${'♥'.repeat(lives)}<span>${'♥'.repeat(3-lives)}</span>`;ui.lives.setAttribute('aria-label',`剩余 ${lives} 次机会`);
+  ui.combo.hidden=streak<2;ui.combo.textContent=`${streak} 连击 · ×${multiplier()}`;
+  ui['progress-bar'].style.width=`${Math.min(streak,10)*10}%`;ui.progress.setAttribute('aria-valuenow',String(Math.min(streak,10)));
+ }
+ const multiplier = () => streak>=10?3:streak>=5?2:1;
+ function show(label,title,description,button,hero=false){
+  ui.veil.hidden=false;ui.pile.hidden=!hero;ui['menu-label'].textContent=label;ui['menu-title'].textContent=title;ui['menu-text'].textContent=description;ui.play.textContent=button;ui.play.focus({preventScroll:true});
+ }
+ function clearInput(){keys.clear();target=null;touchId=null;}
+ function start(){
+  unlock();cancelAnimationFrame(frame);ui.drops.replaceChildren();items=[];effects=[];clearInput();
+  oldBest=best;score=streak=peak=elapsed=0;lives=3;round=1;spawnIn=.22;previousLane=x=.5;last=null;
+  state='playing';ui.veil.hidden=true;ui.pause.disabled=false;ui.pause.textContent='暂停';hud();render();frame=requestAnimationFrame(loop);
+ }
+ function pause(){
+  if(state!=='playing')return;
+  state='paused';cancelAnimationFrame(frame);clearInput();ui.pause.textContent='继续';show('Take a breather','先歇一下','继续游戏后，水果会从原来的位置落下。','继续游戏　▶');
+ }
+ function resume(){
+  if(state!=='paused')return;
+  unlock();state='playing';ui.veil.hidden=true;ui.pause.textContent='暂停';last=null;frame=requestAnimationFrame(loop);
+ }
+ function end(){
+  state='over';clearInput();ui.pause.disabled=true;
+  show(score>oldBest?'New personal best':'Harvest complete',score>oldBest?'新纪录！':'收工啦！',`得分 ${score} · 最长 ${peak} 连击 · 第 ${round} 回合`,'再玩一局　↻',true);
+ }
+ ui.play.addEventListener('click',()=>state==='paused'?resume():start());
+ ui.pause.addEventListener('click',()=>state==='playing'?pause():resume());
+ const horizontal = new Map([['ArrowLeft',-1],['KeyA',-1],['ArrowRight',1],['KeyD',1]]);
+ addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(horizontal.has(e.code)&&state==='playing'){e.preventDefault();keys.add(e.code);target=null;}
+  if(e.code==='KeyP'||e.code==='Escape'){
+   if(!e.repeat&&(state==='playing'||state==='paused')){e.preventDefault();state==='playing'?pause():resume();}
+  }
+ });
+ addEventListener('keyup',e=>keys.delete(e.code));
+ addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+ function aim(e){const rect=ui.stage.getBoundingClientRect();target=clamp((e.clientX-rect.left-ui.stage.clientLeft)/W,0,1);}
+ ui.stage.addEventListener('pointerdown',e=>{
+  if(state!=='playing'||touchId!==null||(e.pointerType==='mouse'&&e.button!==0))return;
+  if(e.pointerType!=='mouse'){touchId=e.pointerId;ui.stage.setPointerCapture(e.pointerId);}aim(e);
+ });
+ ui.stage.addEventListener('pointermove',e=>{if(state==='playing'&&(e.pointerType==='mouse'||e.pointerId===touchId))aim(e);});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])ui.stage.addEventListener(event,e=>{if(e.pointerId===touchId){touchId=null;if(event!=='pointerup')target=null;}});
+ function kind(){
+  const r=Math.random();
+  if(elapsed>=5&&r<Math.min(.25,.12+(round-1)*.019))return 'thorn';
+  if(r>.958&&elapsed>3)return 'gold';
+  return r>.70?'grape':r>.40?'orange':'apple';
+ }
+ function sprite(type){
+  const el=document.createElement('div');el.className='drop';el.innerHTML=`<svg viewBox="0 0 64 64"><use href="#${type}"/></svg>`;ui.drops.append(el);return el;
+ }
+ function spawn(type,lane){
+  const size=clamp(W*.075,32,type==='gold'?54:48),el=sprite(type);el.style.width=el.style.height=`${size}px`;
+  items.push({type,el,lane,y:-size*.55,size,age:0,phase:random(0,Math.PI*2),sway:round<3?0:random(7,Math.min(30,11+round*2)),speed:random(.93,1.10)*(type==='gold'?1.22:type==='thorn'?1.05:1)});
+ }
+ function where(item){return clamp(item.lane*W+Math.sin(item.age*2.4+item.phase)*item.sway,item.size/2+3,W-item.size/2-3);}
+ function burst(text,px,py,bad=false){
+  const el=document.createElement('div');el.className='fx';el.textContent=text;if(bad)el.style.color='#ffb7c4';ui.drops.append(el);effects.push({el,px:clamp(px/W,.12,.88),py,age:0});
+ }
+ function resolve(item,caught,px){
+  if(caught&&types[item.type].value){
+   streak++;peak=Math.max(peak,streak);const m=multiplier(),points=types[item.type].value*m;
+   score+=points;if(score>best){best=score;save('orchard-best',best);}
+   burst(`+${points}${m>1?` ×${m}`:''}`,px,mouth-18);beep(item.type==='gold'?'gold':'good');
+  }else if((caught&&item.type==='thorn')||(!caught&&item.type!=='thorn'&&item.type!=='gold')){
+   streak=0;lives--;burst('−1 ♥',px,mouth-12,true);beep('bad');
+  }
+  hud();if(lives===0)end();
+ }
+ function update(dt){
+  elapsed+=dt;const nextRound=1+Math.floor(elapsed/16);
+  if(nextRound!==round){round=nextRound;hud();burst(`第 ${round} 回合`,W/2,H*.33);}
+  const left=keys.has('ArrowLeft')||keys.has('KeyA'),right=keys.has('ArrowRight')||keys.has('KeyD');
+  const dir=Number(right)-Number(left), oldX=x*W;
+  if(left||right)x=safeX(oldX+dir*clamp(W*1.22,380,850)*dt)/W;
+  else if(target!==null){const distance=safeX(target*W)-oldX;x=safeX(oldX+clamp(distance,-W*3.6*dt,W*3.6*dt))/W;}
+  spawnIn-=dt;if(spawnIn<=0){
+   const margin=clamp(47/W,.085,.22);
+   const reach=round===1?.36:round===2?.51:.75;
+   const lane=random(Math.max(margin,previousLane-reach),Math.min(1-margin,previousLane+reach));
+   const type=kind();spawn(type,lane);previousLane=lane;
+   if(round>=3&&type!=='thorn'&&Math.random()<Math.min(.69,.24+round*.055)){
+    const offset=Math.min(.105,36/W),side=lane>.5?-1:1;
+    const extra=type==='gold'&&Math.random()<.6?'thorn':Math.random()<.48?'thorn':'apple';
+    spawn(extra,clamp(lane+side*(extra==='thorn'?offset*2.3:offset),margin,1-margin));
+   }
+   spawnIn=Math.max(.36,1.13-(round-1)*.104)*random(.85,1.13);
+  }
+  for(let i=0;i<items.length&&state==='playing';){
+   const item=items[i], former=item.y, formerX=where(item);item.age+=dt;
+   item.y+=H*Math.min(1.13,.36+(round-1)*.08)*item.speed*dt;
+   let caught=false;const px=where(item);
+   if(former<mouth&&item.y>=mouth){const f=(mouth-former)/(item.y-former);caught=Math.abs(formerX+(px-formerX)*f-(oldX+(x*W-oldX)*f))<=width*.39+item.size*.16;}
+   if(caught||item.y>H+item.size*.5){item.el.remove();items.splice(i,1);resolve(item,caught,px);}else i++;
+  }
+  for(let i=effects.length-1;i>=0;i--){const fx=effects[i];fx.age+=dt;if(fx.age>.79){fx.el.remove();effects.splice(i,1);}}
+ }
+ function render(){
+  ui.basket.style.transform=`translate3d(${x*W-width/2}px,${basketY}px,0)`;
+  for(const item of items){const turn=reducedMotion?0:Math.sin(item.age*3+item.phase)*13;item.el.style.transform=`translate3d(${where(item)-item.size/2}px,${item.y-item.size/2}px,0) rotate(${turn}deg)`;}
+  for(const fx of effects){fx.el.style.transform=`translate3d(${fx.px*W}px,${fx.py-(reducedMotion?0:fx.age*29)}px,0) translateX(-50%)`;fx.el.style.opacity=String(clamp((.79-fx.age)*3,0,1));}
+ }
+ function loop(time){
+  if(state!=='playing')return;
+  const dt=last===null?0:clamp((time-last)/1000,0,.045);last=time;update(dt);render();
+  if(state==='playing')frame=requestAnimationFrame(loop);
+ }
+ new ResizeObserver(measure).observe(ui.stage);syncSound();measure();hud();
+})();
+</script>
+</body>
+</html>
