@@ -1,114 +1,117 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>洗洗 · 一个安静的地方</title>
-<meta name="description" content="洗洗的个人博客。记录散步、菜市场、读过的书，和一些没什么用但很喜欢的事。">
-<meta name="author" content="洗洗">
-<meta property="og:type" content="website">
-<meta property="og:title" content="洗洗 · 一个安静的地方">
-<meta property="og:description" content="记录散步、菜市场、读过的书，和一些没什么用但很喜欢的事。">
-<meta property="og:locale" content="zh_CN">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233f5d4a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css">
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem("theme");
-      document.documentElement.setAttribute(
-        "data-theme",
-        saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      );
-    } catch (e) {}
-  })();
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1111" />
+  <meta name="description" content="荒野回响：移动端俯视生存射击游戏" />
+  <title>荒野回响 · Wild Echo</title>
+  <style>
+    :root { --ink:#eaf4e9; --muted:#9cb3aa; --panel:rgba(10,18,18,.78); --line:rgba(205,235,210,.18); --lime:#b9f27c; --orange:#ff8d48; --red:#ff5d5d; --cyan:#81e7d9; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#081011; color:var(--ink); font-family:Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+    body { touch-action:none; }
+    #game { position:fixed; inset:0; width:100%; height:100%; display:block; background:#172b20; }
+    .ui { position:fixed; inset:0; pointer-events:none; }
+    .panel { background:linear-gradient(135deg,rgba(14,24,23,.92),rgba(10,17,18,.7)); border:1px solid var(--line); box-shadow:0 10px 35px rgba(0,0,0,.24); backdrop-filter:blur(8px); }
+    #topbar { position:absolute; top:max(14px,env(safe-area-inset-top)); left:14px; right:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .brand { padding:10px 13px; border-radius:12px; min-width:170px; }
+    .brand b { display:block; font-size:15px; letter-spacing:.16em; text-transform:uppercase; }
+    .brand span { color:var(--muted); font-size:11px; letter-spacing:.08em; }
+    .stats { display:flex; gap:8px; }
+    .stat { padding:9px 12px; border-radius:12px; min-width:76px; text-align:center; }
+    .stat small { display:block; color:var(--muted); font-size:10px; letter-spacing:.1em; }
+    .stat strong { display:block; margin-top:2px; font-size:18px; }
+    #zoneInfo { position:absolute; top:max(76px,calc(env(safe-area-inset-top) + 76px)); left:50%; transform:translateX(-50%); padding:8px 15px; border-radius:999px; font-size:12px; color:#d9f4e0; white-space:nowrap; }
+    #zoneInfo i { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--orange); box-shadow:0 0 10px var(--orange); margin-right:7px; }
+    #reticle { position:absolute; left:50%; top:50%; width:34px; height:34px; transform:translate(-50%,-50%); opacity:.8; }
+    #reticle:before,#reticle:after { content:""; position:absolute; background:rgba(224,255,219,.8); }
+    #reticle:before { width:2px; height:34px; left:16px; top:0; } #reticle:after { width:34px; height:2px; left:0; top:16px; }
+    #message { position:absolute; left:50%; top:24%; transform:translateX(-50%); text-align:center; opacity:0; transition:opacity .25s; text-shadow:0 3px 12px #000; }
+    #message.show { opacity:1; } #message h1 { margin:0 0 5px; font-size:clamp(24px,5vw,42px); letter-spacing:.12em; } #message p { margin:0; color:#bdd2c7; }
+    #bottom { position:absolute; left:14px; right:14px; bottom:max(14px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:flex-end; }
+    .vitals { padding:11px 13px; border-radius:13px; width:min(250px,42vw); }
+    .health-line { display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px; } .health-line b { color:var(--lime); }
+    .bar { height:7px; background:#24352d; border-radius:5px; overflow:hidden; } .bar > span { display:block; height:100%; width:100%; background:linear-gradient(90deg,#6ac758,#d5ed79); transition:width .18s; }
+    .ammo { text-align:right; padding:10px 13px; border-radius:13px; min-width:110px; } .ammo strong { font-size:28px; letter-spacing:.05em; } .ammo small { color:var(--muted); }
+    .controls { pointer-events:auto; position:absolute; inset:0; }
+    #joystick { position:absolute; left:clamp(20px,7vw,90px); bottom:max(55px,calc(env(safe-area-inset-bottom) + 45px)); width:126px; height:126px; border-radius:50%; background:rgba(148,194,157,.12); border:1px solid rgba(205,235,210,.2); box-shadow:inset 0 0 24px rgba(0,0,0,.18); }
+    #stick { position:absolute; left:50%; top:50%; width:56px; height:56px; margin:-28px; border-radius:50%; background:rgba(202,241,164,.35); border:1px solid rgba(221,255,187,.55); box-shadow:0 0 22px rgba(185,242,124,.18); }
+    .action { position:absolute; border:1px solid rgba(255,255,255,.18); color:#fff; font:inherit; font-weight:700; display:grid; place-items:center; border-radius:50%; pointer-events:auto; user-select:none; }
+    #fire { right:clamp(28px,7vw,95px); bottom:max(54px,calc(env(safe-area-inset-bottom) + 44px)); width:92px; height:92px; background:radial-gradient(circle at 35% 30%,#ffb15f,#df4c32); box-shadow:0 8px 28px rgba(255,87,54,.3); font-size:15px; letter-spacing:.12em; }
+    #fire span { font-size:27px; line-height:1; } #reload { right:clamp(140px,18vw,230px); bottom:max(55px,calc(env(safe-area-inset-bottom) + 45px)); width:52px; height:52px; background:rgba(32,50,47,.9); font-size:11px; }
+    #heal { right:clamp(110px,15vw,185px); bottom:max(118px,calc(env(safe-area-inset-bottom) + 108px)); width:46px; height:46px; background:rgba(31,57,40,.9); font-size:11px; }
+    #startScreen, #endScreen { position:absolute; inset:0; display:grid; place-items:center; padding:22px; background:radial-gradient(circle at 50% 42%,rgba(23,54,42,.2),rgba(3,9,11,.82)); pointer-events:auto; }
+    .card { width:min(500px,100%); padding:30px 28px; border-radius:22px; text-align:center; } .eyebrow { color:var(--lime); font-size:11px; letter-spacing:.28em; } .card h1 { margin:10px 0 9px; font-size:clamp(31px,8vw,58px); letter-spacing:.12em; } .card p { margin:0 auto 22px; max-width:370px; line-height:1.7; color:#a7bbb1; font-size:14px; }
+    .tips { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; color:#c5d8c8; font-size:12px; margin-bottom:24px; } .tip b { color:var(--lime); }
+    button.primary { border:0; border-radius:12px; padding:14px 28px; min-width:190px; color:#102015; background:linear-gradient(135deg,#d4f69a,#83db9c); font-weight:800; font-size:15px; cursor:pointer; box-shadow:0 8px 25px rgba(151,238,145,.22); }
+    .hidden { display:none !important; }
+    @media (orientation:portrait) { #startScreen:after { content:"横屏体验更佳 · 竖屏也可游玩"; position:absolute; bottom:18px; color:#73877e; font-size:11px; } .brand { min-width:145px; } .stats .stat { min-width:61px; padding:8px 7px; } #joystick { width:110px; height:110px; } #stick { width:50px; height:50px; margin:-25px; } }
+  </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html">洗洗</a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="index.html" aria-current="page">文字</a>
-      <a href="about.html">关于</a>
-      <button class="theme-toggle" type="button" aria-label="切换深浅色">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6A9 9 0 1 1 9.4 3.6a7.2 7.2 0 0 0 11 11Z"/></svg>
-      </button>
-    </nav>
+  <canvas id="game" aria-label="荒野回响游戏画布"></canvas>
+  <div class="ui">
+    <div id="topbar"><div class="brand panel"><b>WILD ECHO</b><span>荒野回响 · 生存射击</span></div><div class="stats"><div class="stat panel"><small>存活</small><strong id="alive">12</strong></div><div class="stat panel"><small>击杀</small><strong id="kills">0</strong></div></div></div>
+    <div id="zoneInfo" class="panel"><i></i><span>安全区收缩 <b id="zoneTimer">60</b>s</span></div>
+    <div id="reticle"></div><div id="message"><h1 id="messageTitle"></h1><p id="messageText"></p></div>
+    <div id="bottom"><div class="vitals panel"><div class="health-line"><span>生命值</span><b id="healthText">100</b></div><div class="bar"><span id="healthBar"></span></div></div><div class="ammo panel"><strong id="ammoText">30</strong><small> / 120 · 9mm</small></div></div>
+    <div class="controls"><div id="joystick"><div id="stick"></div></div><button id="fire" class="action" aria-label="射击"><span>◉</span> FIRE</button><button id="reload" class="action" aria-label="换弹">换弹</button><button id="heal" class="action" aria-label="治疗">+ 医疗</button></div>
+    <div id="startScreen"><div class="card panel"><div class="eyebrow">DROP ZONE 01</div><h1>荒野回响</h1><p>在安全区彻底收缩前，击败敌人并活到最后。移动、搜寻、射击，成为荒野幸存者。</p><div class="tips"><span class="tip"><b>左侧</b> 移动</span><span class="tip"><b>右侧</b> 瞄准射击</span><span class="tip"><b>目标</b> 最后一人</span></div><button id="startBtn" class="primary">进入战场</button></div></div>
+    <div id="endScreen" class="hidden"><div class="card panel"><div class="eyebrow" id="endEyebrow">MISSION COMPLETE</div><h1 id="endTitle">大吉大利</h1><p id="endText">你在荒野中坚持到了最后。</p><div class="tips"><span>击杀 <b id="finalKills">0</b></span><span>生存时间 <b id="finalTime">0s</b></span></div><button id="restartBtn" class="primary">再次跳伞</button></div></div>
   </div>
-</header>
-
-<main class="container">
-
-  <section class="intro">
-    <p class="kicker">随笔 · 日常 · 读书</p>
-    <h1>你好，<br>我是洗洗。</h1>
-    <p class="lede">
-      把日子过得慢一点。这里放一些散步时想到的事、读到一半的书，和没什么用但很喜欢的句子。
-      不追热点，不写结论，只是记下来。
-    </p>
-  </section>
-
-  <section aria-labelledby="list-title">
-    <div class="section-head">
-      <h2 id="list-title">最近在写</h2>
-      <span>04 篇</span>
-    </div>
-
-    <ul class="post-list">
-
-      <li class="post-item reveal">
-        <a href="posts/rainy-market.html">
-          <time class="date" datetime="2026-11-28">2026.11.28</time>
-          <div>
-            <h3><span class="link-text">雨天的菜市场</span><span class="tag">日常</span></h3>
-            <p class="excerpt">下雨的时候，人需要一个不被要求做事的去处。铁皮顶棚上雨点响成一片，卖豆腐的阿姨多给了我一根葱，说：今天吃完。</p>
-          </div>
-        </a>
-      </li>
-
-      <li class="post-item reveal">
-        <a href="posts/ten-thousand-steps.html">
-          <time class="date" datetime="2026-11-12">2026.11.12</time>
-          <div>
-            <h3><span class="link-text">我开始每天走一万步之后</span><span class="tag">习惯</span></h3>
-            <p class="excerpt">起初只是为了把那个数字走满。后来数字不重要了，路上的人开始重要起来——修车铺的老人，和他每天中午准时出现的猫。</p>
-          </div>
-        </a>
-      </li>
-
-      <li class="post-item reveal">
-        <a href="posts/empty-half-room.html">
-          <time class="date" datetime="2026-10-30">2026.10.30</time>
-          <div>
-            <h3><span class="link-text">把房间清空一半</span><span class="tag">生活</span></h3>
-            <p class="excerpt">书架上只放回一半的书之后，屋子忽然安静了。原来清空不是丢弃，是把位置留给还会来的东西。</p>
-          </div>
-        </a>
-      </li>
-
-      <li class="post-item reveal">
-        <a href="posts/three-of-us.html">
-          <time class="date" datetime="2026-10-09">2026.10.09</time>
-          <div>
-            <h3><span class="link-text">我们仨，和我们</span><span class="tag">读书</span></h3>
-            <p class="excerpt">杨绛写这本书的时候九十二岁。她写「我一个人思念我们仨」，一句里放了三个人的家，最后只剩下一个人。</p>
-          </div>
-        </a>
-      </li>
-
-    </ul>
-  </section>
-
-</main>
-
-<footer class="site-footer container">
-  <span>© <span data-year>2026</span> 洗洗 · 保持好奇</span>
-  <span><a href="about.html">关于</a> · <a href="https://github.com/sailight2026" target="_blank" rel="noopener">GitHub</a></span>
-</footer>
-
-<script src="assets/app.js"></script>
+<script>
+(() => {
+  const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');
+  const ui = id => document.getElementById(id);
+  const world = { w: 2400, h: 1600 }, keys = {}, pointer = {x:0,y:0,down:false};
+  let dpr=1, W=0, H=0, running=false, last=0, elapsed=0, kills=0, ammo=30, reserve=120, reloadTimer=0, healTimer=0, muzzle=0, hitFlash=0, zoneTime=60;
+  const player = {x:1200,y:800,r:17,angle:0,speed:220,hp:100,maxHp:100};
+  let bullets=[], enemies=[], particles=[], pickups=[], obstacles=[], zone;
+  const rand=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function resize(){ dpr=Math.min(1.6,window.devicePixelRatio||1); W=innerWidth; H=innerHeight; canvas.width=W*dpr; canvas.height=H*dpr; canvas.style.width=W+'px'; canvas.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  addEventListener('resize',resize); resize();
+  function reset(){ player.x=1200; player.y=800; player.hp=100; player.angle=0; bullets=[]; particles=[]; pickups=[]; enemies=[]; kills=0; ammo=30; reserve=120; elapsed=0; zoneTime=60; reloadTimer=0; healTimer=0; hitFlash=0; zone={x:1200,y:800,r:720,targetR:720};
+    obstacles=[]; for(let i=0;i<22;i++){ let x=rand(180,2220),y=rand(150,1450); if(Math.hypot(x-player.x,y-player.y)<260){i--;continue;} obstacles.push({x,y,w:rand(70,180),h:rand(55,140),kind:Math.random()>.4?'house':'rock'}); }
+    for(let i=0;i<11;i++){ let a=rand(0,Math.PI*2),d=rand(370,640); enemies.push({x:player.x+Math.cos(a)*d,y:player.y+Math.sin(a)*d,r:16,hp:60,maxHp:60,angle:0,fire:rand(1,2.3),wander:rand(0,6),speed:rand(65,88),hit:0}); }
+    for(let i=0;i<7;i++){ let a=rand(0,Math.PI*2),d=rand(180,670); pickups.push({x:player.x+Math.cos(a)*d,y:player.y+Math.sin(a)*d,type:Math.random()>.45?'ammo':'med'}); }
+    ui('alive').textContent=12; ui('kills').textContent=0; ui('healthText').textContent=100; ui('healthBar').style.width='100%'; ui('ammoText').textContent=30;
+  }
+  function start(){ reset(); running=true; ui('startScreen').classList.add('hidden'); ui('endScreen').classList.add('hidden'); last=performance.now(); requestAnimationFrame(loop); }
+  function end(win){ running=false; ui('endScreen').classList.remove('hidden'); ui('endEyebrow').textContent=win?'MISSION COMPLETE':'SIGNAL LOST'; ui('endTitle').textContent=win?'大吉大利':'淘汰出局'; ui('endText').textContent=win?'你在荒野中坚持到了最后。':'安全区吞没了战场，下一局再来。'; ui('finalKills').textContent=kills; ui('finalTime').textContent=Math.floor(elapsed)+'s'; }
+  ui('startBtn').onclick=start; ui('restartBtn').onclick=start;
+  function worldPoint(sx,sy){ const scale=Math.min(W/world.w,H/world.h)*.9; return {x:(sx-W/2)/scale+player.x,y:(sy-H/2)/scale+player.y,scale}; }
+  function shoot(){ if(!running||reloadTimer>0||healTimer>0)return; if(ammo<=0){ reload(); return; } ammo--; muzzle=.09; const spread=rand(-.045,.045), a=player.angle+spread; bullets.push({x:player.x+Math.cos(a)*24,y:player.y+Math.sin(a)*24,vx:Math.cos(a)*720,vy:Math.sin(a)*720,life:.8,owner:'p'}); for(let i=0;i<3;i++) particles.push({x:player.x+Math.cos(a)*26,y:player.y+Math.sin(a)*26,vx:rand(-80,80)+Math.cos(a)*rand(30,130),vy:rand(-80,80)+Math.sin(a)*rand(30,130),life:.25,color:'#ffd36d'}); ui('ammoText').textContent=ammo; }
+  function reload(){ if(reloadTimer<=0&&ammo<30&&reserve>0) reloadTimer=1.05; }
+  function heal(){ if(healTimer<=0&&player.hp<100) healTimer=1.4; }
+  ui('fire').addEventListener('pointerdown',e=>{e.preventDefault();pointer.down=true;shoot();}); ui('fire').addEventListener('pointerup',()=>pointer.down=false); ui('fire').addEventListener('pointercancel',()=>pointer.down=false); ui('reload').addEventListener('pointerdown',reload); ui('heal').addEventListener('pointerdown',heal);
+  const joy={active:false,id:null,cx:0,cy:0,x:0,y:0}; const joyEl=ui('joystick'), stick=ui('stick');
+  joyEl.addEventListener('pointerdown',e=>{joy.active=true;joy.id=e.pointerId;const r=joyEl.getBoundingClientRect();joy.cx=r.left+r.width/2;joy.cy=r.top+r.height/2;joy.x=e.clientX;joy.y=e.clientY;joyEl.setPointerCapture(e.pointerId);});
+  joyEl.addEventListener('pointermove',e=>{if(!joy.active||e.pointerId!==joy.id)return; let dx=e.clientX-joy.cx,dy=e.clientY-joy.cy;const m=Math.hypot(dx,dy),max=42; if(m>max){dx=dx/m*max;dy=dy/m*max;} joy.x=dx/max;joy.y=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`;});
+  joyEl.addEventListener('pointerup',e=>{if(e.pointerId!==joy.id)return;joy.active=false;joy.x=joy.y=0;stick.style.transform='translate(0,0)';});
+  addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();shoot();}if(e.key.toLowerCase()==='r')reload();if(e.key.toLowerCase()==='h')heal();}); addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){pointer.x=e.clientX;pointer.y=e.clientY; const p=worldPoint(pointer.x,pointer.y);player.angle=Math.atan2(p.y-player.y,p.x-player.x);}});
+  function moveInput(){let x=joy.x,y=joy.y;if(keys.w||keys.arrowup)y-=1;if(keys.s||keys.arrowdown)y+=1;if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;const m=Math.hypot(x,y);return m>1?{x:x/m,y:y/m}:{x,y};}
+  function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  function update(dt){ elapsed+=dt; if(pointer.down)shoot(); const mv=moveInput(); player.x=clamp(player.x+mv.x*player.speed*dt,30,world.w-30); player.y=clamp(player.y+mv.y*player.speed*dt,30,world.h-30); if(reloadTimer>0){reloadTimer-=dt;if(reloadTimer<=0){const n=Math.min(30-ammo,reserve);ammo+=n;reserve-=n;ui('ammoText').textContent=ammo;}} if(healTimer>0){healTimer-=dt;if(healTimer<=0){player.hp=clamp(player.hp+35,0,100);updateHud();}}
+    if(zoneTime>0){zoneTime-=dt; if(zoneTime<=0){zone.targetR=Math.max(160,zone.r*.72);zoneTime=38;}} zone.r += (zone.targetR-zone.r)*dt*.12; if(dist(player,zone)>zone.r){player.hp-=dt*5;hitFlash=.12;updateHud();if(player.hp<=0){end(false);return;}}
+    for(const b of bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt; for(const e of enemies){if(e.hp>0&&dist(b,e)<e.r+5){e.hp-=34;b.life=0;e.hit=.1;for(let i=0;i<5;i++)particles.push({x:e.x,y:e.y,vx:rand(-100,100),vy:rand(-100,100),life:.3,color:'#ff8b62'});if(e.hp<=0){kills++;ui('kills').textContent=kills;ui('alive').textContent=Math.max(1,12-kills);if(Math.random()<.6)pickups.push({x:e.x,y:e.y,type:Math.random()>.5?'ammo':'med'});}}}} bullets=bullets.filter(b=>b.life>0&&b.x>0&&b.x<world.w&&b.y>0&&b.y<world.h);
+    for(const e of enemies){if(e.hp<=0)continue;const d=dist(e,player);e.angle=Math.atan2(player.y-e.y,player.x-e.x);if(d>165){e.x+=Math.cos(e.angle)*e.speed*dt;e.y+=Math.sin(e.angle)*e.speed*dt;}else{e.wander+=dt;if(e.wander>1.5){e.wander=0;if(Math.random()<.7){bullets.push({x:e.x,y:e.y,vx:Math.cos(e.angle+rand(-.1,.1))*330,vy:Math.sin(e.angle+rand(-.1,.1))*330,life:1.8,owner:'e'});}}}if(d<34){player.hp-=dt*11;hitFlash=.12;updateHud();} }
+    for(const b of bullets){if(b.owner==='e'&&dist(b,player)<player.r+5){b.life=0;player.hp-=12;hitFlash=.18;updateHud();if(player.hp<=0){end(false);return;}}}
+    pickups=pickups.filter(p=>{if(dist(p,player)<30){if(p.type==='med')player.hp=clamp(player.hp+25,0,100);else reserve+=30;updateHud();return false;}return true;}); for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}particles=particles.filter(p=>p.life>0);muzzle=Math.max(0,muzzle-dt);hitFlash=Math.max(0,hitFlash-dt);if(enemies.every(e=>e.hp<=0)){end(true);return;} updateHud(); }
+  function updateHud(){ui('healthText').textContent=Math.ceil(player.hp);ui('healthBar').style.width=clamp(player.hp,0,100)+'%';ui('zoneTimer').textContent=Math.ceil(zoneTime);}
+  function draw(){ctx.clearRect(0,0,W,H);const scale=Math.min(W/world.w,H/world.h)*.9, ox=W/2-player.x*scale, oy=H/2-player.y*scale;ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);ctx.fillStyle='#2b5037';ctx.fillRect(0,0,world.w,world.h);ctx.strokeStyle='rgba(181,224,159,.12)';ctx.lineWidth=2;for(let x=0;x<world.w;x+=120){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,world.h);ctx.stroke();}for(let y=0;y<world.h;y+=120){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(world.w,y);ctx.stroke();}ctx.fillStyle='rgba(213,190,132,.22)';ctx.fillRect(0,730,world.w,90);ctx.fillStyle='rgba(178,149,91,.25)';ctx.fillRect(1040,0,100,world.h);ctx.fillStyle='#39433b';for(const o of obstacles){ctx.fillStyle=o.kind==='house'?'#6b7660':'#5d7056';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='rgba(224,229,180,.24)';ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);if(o.kind==='house'){ctx.fillStyle='#343c34';ctx.fillRect(o.x-12,o.y-8,24,16);}}
+    ctx.beginPath();ctx.arc(zone.x,zone.y,zone.r,0,Math.PI*2);ctx.strokeStyle='rgba(129,231,217,.9)';ctx.lineWidth=8;ctx.stroke();ctx.fillStyle='rgba(255,82,70,.10)';ctx.beginPath();ctx.rect(0,0,world.w,world.h);ctx.arc(zone.x,zone.y,zone.r,0,Math.PI*2,true);ctx.fill('evenodd');
+    for(const p of pickups){ctx.fillStyle=p.type==='med'?'#8ee69a':'#f3c56f';ctx.beginPath();ctx.arc(p.x,p.y,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#173321';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText(p.type==='med'?'+':'•',p.x,p.y+4);}
+    for(const b of bullets){ctx.fillStyle=b.owner==='p'?'#ffe08a':'#ff766d';ctx.beginPath();ctx.arc(b.x,b.y,3.5,0,Math.PI*2);ctx.fill();}
+    for(const e of enemies){if(e.hp<=0)continue;ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);ctx.fillStyle='#d05b4f';ctx.beginPath();ctx.arc(0,0,e.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#321c1b';ctx.fillRect(5,-4,18,8);ctx.restore();ctx.fillStyle='#17251d';ctx.fillRect(e.x-18,e.y-26,36,4);ctx.fillStyle='#f07762';ctx.fillRect(e.x-18,e.y-26,36*(e.hp/e.maxHp),4);}
+    ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);ctx.fillStyle='#d5f39a';ctx.beginPath();ctx.arc(0,0,player.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#243329';ctx.fillRect(6,-5,27,10);if(muzzle>0){ctx.fillStyle='#ffd56a';ctx.beginPath();ctx.moveTo(34,0);ctx.lineTo(49,-7);ctx.lineTo(45,0);ctx.lineTo(49,7);ctx.fill();}ctx.restore();for(const p of particles){ctx.globalAlpha=clamp(p.life/.3,0,1);ctx.fillStyle=p.color;ctx.fillRect(p.x-2,p.y-2,4,4);ctx.globalAlpha=1;}ctx.restore();
+    if(hitFlash>0){ctx.fillStyle=`rgba(255,55,48,${hitFlash*1.5})`;ctx.fillRect(0,0,W,H);} drawRadar(scale);
+  }
+  function drawRadar(scale){const s=112,x=W-128,y=20+Math.max(14,parseInt(getComputedStyle(document.documentElement).getPropertyValue('--safe'))||0);ctx.save();ctx.translate(x+s/2,y+s/2);ctx.fillStyle='rgba(7,16,15,.7)';ctx.beginPath();ctx.arc(0,0,s/2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(202,241,191,.28)';ctx.stroke();const k=s/world.w;ctx.fillStyle='rgba(129,231,217,.25)';ctx.beginPath();ctx.arc((zone.x-world.w/2)*k,(zone.y-world.h/2)*k,zone.r*k,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d5f39a';ctx.beginPath();ctx.arc((player.x-world.w/2)*k,(player.y-world.h/2)*k,3,0,Math.PI*2);ctx.fill();for(const e of enemies){if(e.hp>0){ctx.fillStyle='#ff786a';ctx.beginPath();ctx.arc((e.x-world.w/2)*k,(e.y-world.h/2)*k,2,0,Math.PI*2);ctx.fill();}}ctx.restore();}
+  function loop(t){if(!running)return;const dt=Math.min(.035,(t-last)/1000||0);last=t;update(dt);draw();if(running)requestAnimationFrame(loop);}
+  reset(); draw();
+})();
+</script>
 </body>
 </html>
