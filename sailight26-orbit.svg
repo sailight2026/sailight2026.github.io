@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 390">
+  <defs>
+    <radialGradient id="space"><stop stop-color="#2a2351"/><stop offset="1" stop-color="#10142b"/></radialGradient>
+    <radialGradient id="planet" cx=".31" cy=".25" r=".83"><stop stop-color="#f1b8ff"/><stop offset=".36" stop-color="#9e73ef"/><stop offset=".73" stop-color="#513d9d"/><stop offset="1" stop-color="#252555"/></radialGradient>
+    <linearGradient id="orbit" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8d71fa"/><stop offset=".55" stop-color="#7df6d7"/><stop offset="1" stop-color="#d9baff"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#8899cc" stroke-opacity=".13"/></pattern>
+    <clipPath id="disk"><circle cx="255" cy="193" r="89"/></clipPath>
+  </defs>
+  <path d="M0 0h510v390H0z" fill="url(#space)"/><path d="M0 0h510v390H0z" fill="url(#grid)"/>
+  <g transform="translate(255 193)" fill="none" stroke="#8b9cc9" stroke-opacity=".3"><circle r="142" stroke-dasharray="3 7"/><circle r="161"/><path d="M-212 0H212M0-178v356" stroke-dasharray="4 5"/></g>
+  <g fill="#b6c6ef"><circle cx="67" cy="101" r="1.6"/><circle cx="142" cy="67" r="2"/><circle cx="97" cy="299" r="2"/><circle cx="375" cy="323" r="1.5"/><circle cx="421" cy="240" r="2"/><circle cx="405" cy="78" r="1.5"/><circle cx="310" cy="47" r="1.4"/><circle cx="180" cy="335" r="1.4"/><circle cx="452" cy="121" r="1.8"/></g>
+  <ellipse cx="255" cy="193" rx="182" ry="55" transform="rotate(-28 255 193)" fill="none" stroke="url(#orbit)" stroke-width="1.8" opacity=".75"/>
+  <circle cx="255" cy="193" r="89" fill="url(#planet)" stroke="#d0aaff" stroke-width="1.3"/>
+  <g clip-path="url(#disk)" fill="none" transform-origin="255px 193px"><path d="M141 160q110-4 214-72m-208 107q81-9 194-72m-195 120q95-12 215-87m-208 122q102-15 206-85m-184 115q80-6 177-65" stroke="#e9b8ff" stroke-width="13" opacity=".18"/><path d="M153 201q110-7 215-91m-226 159q90-8 221-98" stroke="#f9d4ff" stroke-width="2" opacity=".34"/></g>
+  <path d="M73 193a182 55 0 0 0 364 0" transform="rotate(-28 255 193)" fill="none" stroke="url(#orbit)" stroke-width="2.5"/>
+  <path d="M369 121h32l15-15h34M99 263H72l-14 15H35" fill="none" stroke="#76f3d2" stroke-opacity=".68"/>
+  <circle cx="369" cy="121" r="4" fill="#76f3d2"/><circle cx="99" cy="263" r="3" fill="#bb9dff"/>
+  <path d="M117 112v16m-8-8h16m271 166v12m-6-6h12" stroke="#d9f9ff" stroke-linecap="round"/>
+  <g fill="#aebfdd" font-family="monospace" font-size="10" letter-spacing="1"><text x="22" y="28">SIGNAL MAP</text><text x="410" y="97">NODE 01</text><text x="22" y="365">26 / 042</text><text x="415" y="365">+ 00.26</text></g>
+</svg>
